@@ -51,7 +51,7 @@ smart-job-matcher/
 ### POST /match
 
 **Input:**
-- CV file (PDF / DOCX)
+- CV file (PDF)
 - Optional filters:
   - `is_remote`
   - `job_category`
