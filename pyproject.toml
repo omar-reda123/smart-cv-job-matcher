@@ -1,7 +1,28 @@
 [project]
 name = "cvjobmatching"
 version = "0.1.0"
-description = "Add your description here"
+description = "a smart cv job matcher"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.0",
+    "fastembed>=0.9.1",
+    "google-genai>=3.6.1",
+    "numpy>=2.5.5",
+    "pydantic-settings>=2.16.3",
+    "pymupdf>=2.1",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.34",
+    "qdrant-client>=1.20.0",
+    "uvicorn>=0.54.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
