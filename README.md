@@ -29,6 +29,7 @@ smart-job-matcher/
 │   ├── embedder.py
 │   ├── vector_store.py
 │   └── analyzer.py
+    └── logger.py
 │
 ├── tests/
 │   ├── __init__.py
