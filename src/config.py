@@ -1,12 +1,12 @@
 # src/config.py
 
-#imports
+# imports
 from functools import lru_cache
 from pathlib import Path
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-#project root path
+# project root path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -14,33 +14,31 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
-        extra="ignore",  
+        extra="ignore",
     )
 
-    #project
+    # project
     app_name: str = "CvJobMatching"
     env: str = Field(default="dev", pattern="^(dev|staging|prod)$")
 
-    #paths
+    # paths
     src_dir: Path = BASE_DIR / "src"
     tests_dir: Path = BASE_DIR / "tests"
-    
-    #.env
-    #gemini_api_key: SecretStr
-    
-    #parser
-    max_pages: int=2
-    min_words: int=30
-    allowed_extension: str=".pdf"
-    
 
-   
+    # .env
+    # gemini_api_key: SecretStr
 
-#to load settings only once, and call when needed.
+    # parser
+    max_pages: int = 2
+    min_words: int = 30
+    allowed_extension: str = ".pdf"
+
+
+# to load settings only once, and call when needed.
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
 
 
-#ready to use in other files: settings.var_name
+# ready to use in other files: settings.var_name
 settings = get_settings()
