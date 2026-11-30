@@ -11,28 +11,35 @@ import time
 # function to clean the text
 def clean_text(text: str) -> str:
     """
-    function to clean text, removing invisible characters,
-    normalizing unicode characters,whitespaces.
-
-    Args:
-        text (str): the text to clean.
-
-    Returns:
-        str: the text after cleaning.
+    Clean CV text by normalizing unicode, removing invisible characters,
+    stripping PII (emails, URLs, phone numbers), and normalizing whitespace.
     """
-    # Normalize Unicode characters
+    # 1. Normalize Unicode characters
     text = unicodedata.normalize("NFKC", text)
 
-    # Remove invisible control characters (preserve newlines and tabs)
+    # 2. Remove invisible control characters (preserve newlines and tabs)
     text = "".join(
         char for char in text if char in "\n\t" or unicodedata.category(char)[0] != "C"
     )
 
-    # Normalize whitespace
+    # 3. Remove emails
+    text = re.sub(r"\S+@\S+\.\S+", " ", text)
+
+    # 4. Remove URLs and profile links
+    text = re.sub(
+        r"https?://\S+|www\.\S+|linkedin\.com/\S+|github\.com/\S+",
+        " ",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    # 5. Remove phone numbers
+    text = re.sub(r"\+?\d[\d\s\-()]{7,}\d", " ", text)
+
+    # 6. Normalize whitespace
     text = re.sub(r"\s+", " ", text)
 
     return text.strip()
-
 
 # main class
 class PDFParser:
