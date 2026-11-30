@@ -39,7 +39,22 @@ def test_clean_text():
 
     # Assert
     assert cleaned_text == "omar reda ali is a kind man"
+    
+def test_clean_text_pii():
+    # Arrange
+    text = """
+        omar123@gmail.com
+        +201224694081
+        linkedin.com/in/omar-dev
+        https://github.com/omar
+        is pleased
+    """
 
+    # Act
+    cleaned_text = clean_text(text=text)
+
+    # Assert
+    assert cleaned_text == "is pleased"
 
 def test_parse_single_page(parser):
     # Arrange
