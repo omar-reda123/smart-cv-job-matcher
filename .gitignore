@@ -1,17 +1,26 @@
-# Python-generated files
-__pycache__/
-.pytest_cache/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-.venv/
-#env
+# Environment & secrets
 .env
 
+# Model caches (FastEmbed / HuggingFace)
+.cache/
+
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
 #sandbox(experiments file)
 sandbox/
+
