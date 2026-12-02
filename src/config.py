@@ -3,7 +3,7 @@
 # imports
 from functools import lru_cache
 from pathlib import Path
-from pydantic import Field, SecretStr
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # project root path
@@ -26,12 +26,15 @@ class Settings(BaseSettings):
     tests_dir: Path = BASE_DIR / "tests"
 
     # .env
-    # gemini_api_key: SecretStr
-
+    fastembed_cache_path: Path = BASE_DIR / ".cache/fastembed"
     # parser
     max_pages: int = 2
     min_words: int = 30
     allowed_extension: str = ".pdf"
+    #embedder
+    dense_model: str="jinaai/jina-embeddings-v2-base-en"
+    dense_model_dim: int=768
+    sparse_model: str="Qdrant/bm25"
 
 
 # to load settings only once, and call when needed.
