@@ -39,7 +39,8 @@ def test_clean_text():
 
     # Assert
     assert cleaned_text == "omar reda ali is a kind man"
-    
+
+
 def test_clean_text_pii():
     # Arrange
     text = """
@@ -55,6 +56,7 @@ def test_clean_text_pii():
 
     # Assert
     assert cleaned_text == "is pleased"
+
 
 def test_parse_single_page(parser):
     # Arrange

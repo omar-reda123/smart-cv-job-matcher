@@ -1,11 +1,13 @@
 # imports
+import re
+import time
+import unicodedata
+from pathlib import Path
+
+import pymupdf
+
 from src.config import settings
 from src.logger import logger
-from pathlib import Path
-import pymupdf
-import re
-import unicodedata
-import time
 
 
 # function to clean the text
@@ -40,6 +42,7 @@ def clean_text(text: str) -> str:
     text = re.sub(r"\s+", " ", text)
 
     return text.strip()
+
 
 # main class
 class PDFParser:

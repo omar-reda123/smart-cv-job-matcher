@@ -3,6 +3,7 @@
 # imports
 from functools import lru_cache
 from pathlib import Path
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -31,10 +32,10 @@ class Settings(BaseSettings):
     max_pages: int = 2
     min_words: int = 30
     allowed_extension: str = ".pdf"
-    #embedder
-    dense_model: str="jinaai/jina-embeddings-v2-base-en"
-    dense_model_dim: int=768
-    sparse_model: str="Qdrant/bm25"
+    # embedder
+    dense_model: str = "jinaai/jina-embeddings-v2-base-en"
+    dense_model_dim: int = 768
+    sparse_model: str = "Qdrant/bm25"
 
 
 # to load settings only once, and call when needed.
