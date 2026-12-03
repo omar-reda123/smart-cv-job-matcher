@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+from pydantic import SecretStr
 # project root path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     dense_model: str = "jinaai/jina-embeddings-v2-base-en"
     dense_model_dim: int = 768
     sparse_model: str = "Qdrant/bm25"
+    
+    #vector db
+    qdrant_url: str
+    qdrant_api_key: SecretStr
+    qdrant_collection_name: str = "jobs"
+    
 
 
 # to load settings only once, and call when needed.
