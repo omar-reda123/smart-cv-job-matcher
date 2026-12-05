@@ -20,7 +20,8 @@ class JobDocument:
         return str(uuid.uuid5(uuid.NAMESPACE_URL, self.url))
 
     def to_embedding_text(self) -> str:
-        return f"title: {self.title}, description: {self.description}, skills: {self.skills}"
+        text=f"title: {self.title}, description: {self.description}, skills: {self.skills}"
+        return text[:3000]
 
     def to_payload(self) -> dict[str, Any]:
         return asdict(self)

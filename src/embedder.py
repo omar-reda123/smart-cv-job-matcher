@@ -42,17 +42,17 @@ class HybridEmbedder:
             (end - start) * 1000,
         )
 
-    def embed_batch(self, texts: list[str]) -> list[EmbeddingResult]:
+    def embed_batch(self, texts: list[str],batch_size: int = 8) -> list[EmbeddingResult]:
         # validation
         if not texts or any(not t.strip() for t in texts):
             raise ValueError("Text list is empty or contains empty elements!")
         # embedding
         start_dense = time.perf_counter()
-        dense_vecs = list(self.dense_model.embed(texts))
+        dense_vecs = list(self.dense_model.embed(texts,batch_size=batch_size))
         end_dense = time.perf_counter()
 
         start_sparse = time.perf_counter()
-        sparse_vecs = list(self.sparse_model.embed(texts))
+        sparse_vecs = list(self.sparse_model.embed(texts,batch_size=batch_size))
         end_sparse = time.perf_counter()
 
         logger.info(
