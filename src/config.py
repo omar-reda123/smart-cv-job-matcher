@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     qdrant_api_key: SecretStr
     qdrant_collection_name: str = "jobs"
     
+    #llm
+    gemini_api_key: SecretStr
+    gemini_model: str = "gemini-3.5-flash-lite"
+    
 
 
 # to load settings only once, and call when needed.
